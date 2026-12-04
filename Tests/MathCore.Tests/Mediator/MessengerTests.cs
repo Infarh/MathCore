@@ -1,7 +1,3 @@
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MathCore.Mediator;
 
 namespace MathCore.Tests.Mediator;
@@ -17,7 +13,7 @@ public class MessengerTests
 
         void Handler(object s, string m) { called = true; Assert.AreSame(messenger, s); Assert.AreEqual("test", m); }
 
-        messenger.AddHandle<string>(Handler);
+        messenger.AddHandle<string>(Handler!);
         messenger.Send(messenger, "test");
 
         Assert.IsTrue(called);
