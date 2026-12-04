@@ -250,4 +250,6 @@ public static class DelegateExtensions
     /// <param name="parameters">Аргументы</param>
     /// <returns>Таск результата</returns>
     public static Task<object?> DynamicInvokeAsync(this Delegate action, params object[] parameters) => action.Async(parameters, (d, p) => d.DynamicInvoke(p))!;
+
+
 }

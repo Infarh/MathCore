@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ConsoleTest</name>
+    </assembly>
+    <members>
+        <member name="M:ConsoleTest.NativeMemoryManager.Finalize">
+            <inheritdoc />
+        </member>
+        <member name="T:TestClass">
+            <summary>Тестовый комментарий</summary>
+            <remarks>Тестовый remarks</remarks>
+            <example>
+            <code>
+            <![CDATA[
+            var tc = new TestClass();
+            var y = tc.TestMethod(42, "123");
+            ]]>
+            </code>
+            </example>
+        </member>
+        <member name="F:TestClass._Data1">
+            <summary>Тестовые даныне</summary>
+        </member>
+        <member name="F:TestClass.TestEvent">
+            <summary>Тестовое событие</summary>
+        </member>
+        <member name="M:TestClass.#ctor(System.Int32)">
+            <summary>Тестовый конструктор</summary>
+            <param name="TestData">Тестовый параметр</param>
+        </member>
+        <member name="M:TestClass.TestMethod(System.Int32,System.String)">
+            <summary>Тестовый метод</summary>
+            <param name="a">Параметр 1</param>
+            <param name="b">Параметр 2</param>
+            <returns>Возвращаемое значение</returns>
+            <exception cref="T:System.ArgumentNullException">Тестовое исключение</exception>
+        </member>
+    </members>
+</doc>

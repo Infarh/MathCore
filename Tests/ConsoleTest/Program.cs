@@ -1,41 +1,45 @@
 
-using System.IO.Compression;
+using MathCore.Extensions.Reflection;
 
-var str = "Hello World!";
+var type = typeof(TestClass);
+var method = type.GetMethod(nameof(TestClass.TestMethod));
 
-const string test_file_path = "test.txt";
+var info = await type.GetXmlDocumentationAsync();
 
-File.WriteAllText(test_file_path, str);
-
-var test_file_info = new FileInfo(test_file_path);
-
-var test_file_crc32 = test_file_info.ComputeCRC32();
-
-Console.WriteLine($"Test file info CRC32: {test_file_crc32:X8}");
-
-var test_file_zip = ZipFile.CreateFromFile(test_file_path, "test.zip");
-
-using (var zip = new ZipArchive(File.OpenRead(test_file_zip.FullName)))
-{
-    var test_file_entry = zip.GetEntry(test_file_info.Name);
-    var entry_crc32 = test_file_entry.Crc32;
-    Console.WriteLine($"Zip entry CRC32: {entry_crc32:X8}");
-}
 
 Console.WriteLine("End.");
 return;
 
-file static class Ex
+/// <summary>Тестовый комментарий</summary>
+/// <remarks>Тестовый remarks</remarks>
+/// <example>
+/// <code>
+/// <![CDATA[
+/// var tc = new TestClass();
+/// var y = tc.TestMethod(42, "123");
+/// ]]>
+/// </code>
+/// </example>
+internal class TestClass
 {
-    extension(ZipFile)
+    /// <summary>Тестовые даныне</summary>
+    private readonly int _Data1;
+
+    /// <summary>Тестовое событие</summary>
+    public EventHandler TestEvent;
+
+    /// <summary>Тестовый конструктор</summary>
+    /// <param name="TestData">Тестовый параметр</param>
+    public TestClass(int TestData) => _Data1 = TestData;
+
+    /// <summary>Тестовый метод</summary>
+    /// <param name="a">Параметр 1</param>
+    /// <param name="b">Параметр 2</param>
+    /// <returns>Возвращаемое значение</returns>
+    /// <exception cref="ArgumentNullException">Тестовое исключение</exception>
+    public int TestMethod(int a, string b)
     {
-        public static FileInfo CreateFromFile(string SourceFilePath, string ZipFilePath)
-        {
-            File.Delete(ZipFilePath);
-            using var zip = ZipFile.Open(ZipFilePath, ZipArchiveMode.Create);
-            var source_file = new FileInfo(SourceFilePath);
-            zip.CreateEntryFromFile(SourceFilePath, source_file.Name, CompressionLevel.Optimal);
-            return new FileInfo(ZipFilePath);
-        }
+        if (b is null) throw new ArgumentNullException(nameof(b));
+        return a + b.Length;
     }
 }
